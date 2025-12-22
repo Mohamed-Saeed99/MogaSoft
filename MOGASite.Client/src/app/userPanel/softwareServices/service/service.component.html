@@ -1,0 +1,93 @@
+<main id="service" [dir]="'direction' | translate">
+    <app-navbar></app-navbar>
+  
+    <section class="section1 py-3" id="hero" data-aos="fade-in" data-aos-duration="1000">
+      <div class="container">
+        <div class="row align-items-center justify-content-center">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <div class="txt">
+                <h2>{{ currentLang === "en" ? serviceData?.titleEN : serviceData?.titleAR }}</h2>
+                <p class="desc text-white-50">{{ currentLang === "en" ? serviceData?.bioEN : serviceData?.bioAR }}</p>
+              <p class="text-white">{{ currentLang === "en" ? serviceData?.descriptionEN : serviceData?.descriptionAR }}
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2">
+            <div class="image position-relative">
+                <img
+                  [src]="'https://test-api.mogasoft.net' + serviceData?.image"
+                  *ngIf="serviceData?.image"
+                  [class.d-none]="!imageLoaded"
+                  (load)="onImageLoad()"
+                  class="img-fluid fade-in"
+                  alt=""
+                />
+
+                <div *ngIf="!imageLoaded" class="skeleton-loader"></div>
+              </div>              
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section2 py-3" id="steps">
+      <div class="container">
+        <div class="title">
+          <h2>{{"SERVICE.how" | translate}} {{currentLang === 'en' ? serviceData?.titleEN : serviceData?.titleAR}}
+            {{"SERVICE.idea" | translate}}</h2>
+        </div>
+        <div class="row">
+          <div class="col-lg-12 mt-5" *ngFor="let step of steps; let i = index" data-aos="fade-up"
+            data-aos-duration="1000">
+            <div class="step-card" id="step-{{ i }}" #stepCard>
+              <div class="step-number">{{ i + 1 }}</div>
+              <div class="step-content d-flex align-items-center">
+                <div class="step-text">
+                  <h3 class="step-title">{{ currentLang === "en" ? step.titleEN : step.titleAR }}</h3>
+                  <p class="my-2 text-white-50">{{currentLang === 'en' ? step.bioEN : step.bioAR}}</p>
+                  <p class="step-description">{{ currentLang === "en" ? step.descriptionEN : step.descriptionAR }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center" data-aos="fade-up" data-aos-duration="1000">
+          <a class="btn btn-primary col-3 fw-bold py-3 mt-3" [routerLink]="['/qoutation']">{{"hero.button" |
+            translate}}</a>
+        </div>
+      </div>
+    </section>
+    <section class="section3 py-3" id="plans" *ngIf="serviceData?.hasPlan == true">
+      <div class="container text-center">
+        <h2 class="text-white mb-5">{{"plans" | translate}}</h2>
+        <div class="row justify-content-center">
+  
+          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="500" *ngFor="let plan of filteredPlans">
+            <div class="card text-white p-4">
+              <div  class="offer" *ngIf="plan.isBest === true">{{"best" | translate}}</div>
+              <h3 class="fw-bold">{{currentLang === 'en' ? plan.nameEN : plan.nameAR}}</h3>
+              <h5 class="my-3">{{"Normally" | translate}} <span>${{plan.afterDiscount}}</span> {{"Save" | translate}} 35%</h5>   
+              <ul class="list-unstyled text-start" *ngIf="plan?.hostingProperties?.length > 0">
+                <li
+                  *ngFor="let property of plan?.hostingProperties"
+                  [ngClass]="{'rtl-list-item': currentLang === 'ar'}"
+                >
+                  <i class="fa-solid fa-square-check me-2"></i>
+                  {{ currentLang === 'en' ? property?.titleEN : property?.titleAR }}
+                  <hr>
+                </li>
+              </ul>
+              <div class="text-start">
+                <h4 class="text-white fw-bold mt-3">{{"Ioffer" | translate}}</h4>
+                <p class=" text-pink">${{plan.price}} / {{"Mo" | translate}}</p>
+                <a href="{{plan.url}}" target="_blank"
+                  class="text-reset text-decoration-none btn btn-primary w-100">{{"buy" |
+                  translate}}</a>
+              </div>
+            </div>
+          </div>
+  
+        </div>
+      </div>
+    </section>
+    <app-footer></app-footer>
+  </main>
